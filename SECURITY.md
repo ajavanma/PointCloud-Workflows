@@ -31,6 +31,22 @@ and artifact contracts are described in the [documentation](docs/gitbook/README.
 Training run ownership uses local POSIX process locks. Shared network storage
 does not turn those locks into a distributed coordination service.
 
+### Local paths and embedding applications
+
+The CLI and JSON command protocol run with the invoking user's filesystem
+permissions. Their top-level configuration, manifest, model and output paths
+are selected by that caller; they may be absolute or outside the working
+directory. The protocol is a subprocess interface, not a filesystem sandbox.
+Do not pass an untrusted remote caller's paths to it without authorization in
+the embedding application, or run untrusted workflows with elevated privileges.
+
+Paths contained in a dataset, prepared bundle, model or training run have a
+different boundary: their readers validate members against that selected root,
+including documented symlink and overwrite checks. The Go HTTP example accepts
+registered dataset IDs and generates output directories; HTTP callers do not
+choose filesystem roots. See the [CodeQL path review](docs/codeql-path-review.md)
+for the examined source-to-sink flows and limits of that review.
+
 ## Known dependency follow-up
 
 The default `ml` extra and CPU container use PyTorch `2.13.0`, the first patched

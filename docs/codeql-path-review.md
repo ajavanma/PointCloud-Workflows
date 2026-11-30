@@ -9,7 +9,7 @@ findings are separate.
 ## Root selection is part of the local CLI contract
 
 All 21 reported runtime code flows begin at
-[`sys.argv` in `cli.main`](../src/pointcloud_workflows/cli.py#L330).
+[`sys.argv` in `cli.main`](https://github.com/ajavanma/PointCloud-Workflows/blob/a5f3111582b9e3a5b3a28771f9bc32df909c2f26/src/pointcloud_workflows/cli.py#L330).
 They pass a command-line file or directory argument through argparse and the
 command dispatcher to a top-level path. None of these traces begins with a
 network request or with a member path read from an artifact.

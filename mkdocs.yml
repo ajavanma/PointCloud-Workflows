@@ -41,6 +41,7 @@ nav:
       - Containers: containers.md
       - Migration: migration.md
       - Runtime advisories: runtime-advisories.md
+      - CLI path boundary: codeql-path-review.md
   - Project:
       - Development: gitbook/development.md
       - Roadmap: gitbook/todo.md
